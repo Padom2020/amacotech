@@ -1,0 +1,77 @@
+import { siteConfig } from "@/config/site";
+import { Container } from "@/components/ui/container";
+
+export function SiteFooter() {
+  return (
+    <footer id="contact" className="relative bg-[#181818] pt-24 text-white">
+      <Container className="absolute inset-x-0 -top-14">
+        <div className="grid gap-6 rounded-2xl bg-brand p-7 shadow-[0_20px_50px_rgba(22,166,58,0.35)] md:grid-cols-[0.8fr_1.2fr] md:items-center">
+          <div>
+            <h2 className="text-3xl font-black">Get Update From Anywhere</h2>
+            <p className="mt-2 text-sm text-white/85">Subscribe us to get more info.</p>
+          </div>
+          <form className="flex flex-col gap-3 sm:flex-row" aria-label="Newsletter subscription">
+            <label className="sr-only" htmlFor="newsletter-email">
+              Email address
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              placeholder="Enter your email here"
+              className="min-h-12 flex-1 rounded-full border-0 px-5 text-sm text-foreground"
+            />
+            <button
+              type="submit"
+              className="min-h-12 rounded-full bg-[#111] px-7 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+            >
+              Subscribe Now
+            </button>
+          </form>
+        </div>
+      </Container>
+
+      <Container className="grid gap-10 pb-12 pt-16 md:grid-cols-[1.1fr_1fr_1fr_1fr]">
+        <div>
+          <div className="grid size-20 place-items-center rounded-full border-2 border-brand bg-white text-sm font-black text-brand">
+            AIBES
+          </div>
+          <p className="mt-5 text-sm leading-7 text-white/70">
+            Amacotech is an integrated enterprise incorporated to revolutionize the world of business
+            through harmonized skilled and experienced human capital.
+          </p>
+        </div>
+        <div>
+          <h3 className="text-base font-black">Recent Post</h3>
+          <p className="mt-5 text-sm leading-6 text-white/70">
+            Funding awarded to researchers studying the future of the internet.
+          </p>
+          <p className="mt-2 text-xs text-brand">June 18, 2021</p>
+        </div>
+        <div>
+          <h3 className="text-base font-black">Our Key Domains</h3>
+          <ul className="mt-5 grid gap-2 text-sm text-white/70">
+            {["Food Production & Processing", "ICT/Multimedia", "Career Education", "Maintenance & Repairs", "Trainings", "Stage Lighting & Event"].map((item) => (
+              <li key={item}>› {item}</li>
+            ))}
+          </ul>
+        </div>
+        <address className="not-italic">
+          <h3 className="text-base font-black">Contact</h3>
+          <ul className="mt-5 grid gap-3 text-sm text-white/70">
+            <li>No 6a/3051 Adeboye House, Sango-Eleyele express Road, Ibadan, Nigeria.</li>
+            <li>
+              <a href="tel:+2348076465550">(+234) 8076465550</a>
+            </li>
+            <li>
+              <a href="mailto:info@amacotechaibes.com">info@amacotechaibes.com</a>
+            </li>
+          </ul>
+        </address>
+      </Container>
+      <div className="border-t border-white/10 py-5 text-center text-xs text-white/60">
+        Copyright &copy; {new Date().getFullYear()}{" "}
+        <span className="text-accent">{siteConfig.name}</span> All Right Reserved.
+      </div>
+    </footer>
+  );
+}

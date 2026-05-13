@@ -2,25 +2,106 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #161a22;
+  --muted: #5d6675;
+  --surface: #eef6ff;
+  --surface-strong: #dbe7f4;
+  --brand: #18a63a;
+  --brand-strong: #0b7e2b;
+  --brand-soft: #dff8e7;
+  --accent: #f0b429;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #09110d;
+    --foreground: #f8fafc;
+    --muted: #cbd5d1;
+    --surface: #102018;
+    --surface-strong: #244433;
+    --brand: #4ade80;
+    --brand-strong: #86efac;
+    --brand-soft: #153d25;
+    --accent: #facc15;
   }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-width: 320px;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--brand-soft);
+  color: var(--foreground);
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 24px 70px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+.neo-card {
+  border: 2px solid rgba(22, 26, 34, 0.9);
+  box-shadow: 8px 8px 0 rgba(22, 166, 58, 0.85);
+}
+
+.liquid-card {
+  border-radius: 28px 18px 30px 16px;
+}
+
+.section-kicker {
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
