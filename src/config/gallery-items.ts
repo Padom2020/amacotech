@@ -1,0 +1,18 @@
+export const galleryItems = [
+  { image: "/assets/AAPO IN USE.jpg", alt: "Amacotech representative preparing food with Akwa Palm Oil" },
+  { image: "/assets/AIBES MD.jpg", alt: "Anthony Akpan at an Amacotech product display" },
+  { image: "/assets/AIBES TEAM 1.jpg", alt: "Amacotech team members at a palm oil display" },
+  { image: "/assets/AIBES GROUP 1.jpg", alt: "Amacotech team and community members" },
+  { image: "/assets/Brand ambassadors 1.jpg", alt: "Amacotech brand ambassadors with palm oil products" },
+  { image: "/assets/Brand ambassadors 2.jpg", alt: "Amacotech brand ambassadors with palm oil products" },
+  { image: "/assets/OPICC1.jpg", alt: "Amacotech career education session with students" },
+  { image: "/assets/career regina ceali 1.jpg", alt: "Career education outreach with students" },
+  { image: "/assets/career school 1.jpg", alt: "Career education school group" },
+  { image: "/assets/Career st Anthony 1.jpg", alt: "Career education presentation at a school" },
+  { image: "/assets/career st colu,ba youths 1.jpg", alt: "Career education programme with young people" },
+  { image: "/assets/French competition 1.jpg", alt: "Students participating in an Alliance Française programme" },
+  { image: "/assets/alliance francais 1.jpg", alt: "Student performance at Alliance Française Ibadan" },
+  { image: "/assets/IMG-20210302-WA0017.jpg", alt: "Amacotech community outreach programme" },
+  { image: "/assets/training.jpg", alt: "Amacotech community training programme" },
+  { image: "/assets/trainining.jpg", alt: "Amacotech training session" },
+] as const;

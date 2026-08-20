@@ -11,9 +11,10 @@ const securityHeaders = [
       "object-src 'none'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob:",
+      "img-src 'self' data: blob: https://i.ytimg.com",
       "font-src 'self' data:",
       "connect-src 'self'",
+      "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
       "upgrade-insecure-requests",
     ].join("; "),
   },
@@ -24,10 +25,6 @@ const securityHeaders = [
   {
     key: "X-Content-Type-Options",
     value: "nosniff",
-  },
-  {
-    key: "X-Frame-Options",
-    value: "DENY",
   },
   {
     key: "Permissions-Policy",

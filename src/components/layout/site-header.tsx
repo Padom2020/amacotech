@@ -1,80 +1,181 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
+import { useRef, useState } from "react";
 
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
 
 export function SiteHeader() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function handleServicesEnter() {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setServicesOpen(true);
+  }
+
+  function handleServicesLeave() {
+    timeoutRef.current = setTimeout(() => setServicesOpen(false), 150);
+  }
+
   return (
-    <header className="relative z-30 bg-background/90 backdrop-blur-xl">
+    <header id="header" className="sticky top-0 z-50 border-b border-white/5 bg-[#0a0a12]/80 backdrop-blur-xl">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
       >
         Skip to content
       </a>
-      <div className="border-b border-surface-strong/70 bg-surface/80">
-        <Container className="grid gap-4 py-4 text-xs text-muted md:grid-cols-[1fr_1fr_1fr] md:items-center">
-          <div className="flex items-start gap-3">
-            <span className="mt-1 size-3 rounded-full bg-brand shadow-[0_0_0_5px_rgba(22,163,74,0.12)]" />
-            <p>
-              <strong className="block text-foreground">Our Location</strong>
-              No 6a/3051 Adeboye House, Sango-Eleyele express Road, Ibadan.
-            </p>
-          </div>
-          <div className="flex items-start gap-3">
-            <span className="mt-1 size-3 rounded-full bg-accent shadow-[0_0_0_5px_rgba(245,158,11,0.16)]" />
-            <p>
-              <strong className="block text-foreground">24/7 In Touch</strong>
-              (+234) 8076465550 / (+234) 8061171276
-            </p>
-          </div>
-          <div className="flex items-start gap-3">
-            <span className="mt-1 size-3 rounded-full bg-brand shadow-[0_0_0_5px_rgba(22,163,74,0.12)]" />
-            <p>
-              <strong className="block text-foreground">Email Address</strong>
-              info@amacotechaibes.com
-            </p>
-          </div>
-        </Container>
-      </div>
-      <Container className="flex min-h-24 flex-col justify-center gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <span className="grid size-16 place-items-center rounded-full border-2 border-brand bg-white text-sm font-black text-brand shadow-[5px_5px_0_#16a34a]">
-            AIBES
-          </span>
-          <span>
-            <span className="block text-xl font-black uppercase text-brand">Amacotech</span>
-            <span className="block text-xs font-semibold uppercase tracking-wide text-muted">
-              We Humanity
+
+      <Container className="flex min-h-[72px] items-center justify-between gap-6 py-3">
+        {/* Logo */}
+        <Link href="/" className="flex shrink-0 items-center gap-3">
+          <Image
+            src="/assets/logo.png"
+            alt="Amacotech AIBES Logo"
+            width={56}
+            height={56}
+            className="rounded-full"
+            priority
+          />
+          <span className="hidden sm:block">
+            <span className="block text-lg font-black uppercase leading-tight text-brand">
+              Amacotech
             </span>
           </span>
         </Link>
+
+        {/* Desktop nav */}
         <nav
           aria-label="Primary navigation"
-          className="rounded-full border border-white/70 bg-white/72 px-4 py-3 shadow-[0_16px_40px_rgba(15,23,42,0.12)] backdrop-blur-xl"
+          className="hidden items-center gap-1 lg:flex"
         >
-          <ul className="flex flex-wrap items-center gap-2 text-xs font-semibold text-foreground">
-            {siteConfig.navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  className="rounded-full px-3 py-2 transition-colors hover:bg-brand-soft hover:text-brand-strong"
-                  href={item.href}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                className="rounded-full bg-brand px-5 py-2.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_0_#0f6b2c] transition-transform hover:-translate-y-0.5"
-                href="#shop"
+          {siteConfig.navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-3.5 py-2 text-xs font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+            >
+              {item.label}
+            </a>
+          ))}
+
+          {/* Services dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={handleServicesEnter}
+            onMouseLeave={handleServicesLeave}
+          >
+            <button
+              className="flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+              onClick={() => setServicesOpen((o) => !o)}
+              aria-expanded={servicesOpen}
+            >
+              Our Services
+              <svg
+                className={`size-3 transition-transform ${servicesOpen ? "rotate-180" : ""}`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
               >
-                Our Shop
-              </a>
-            </li>
-          </ul>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            {servicesOpen && (
+              <ul className="absolute left-0 top-full z-50 mt-1 min-w-[240px] rounded-xl border border-white/10 bg-[#12121e] p-2 shadow-2xl">
+                {siteConfig.services.map((svc) => (
+                  <li key={svc.href}>
+                    <a
+                      className="block rounded-lg px-4 py-2.5 text-xs font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+                      href={svc.href}
+                      onClick={() => setServicesOpen(false)}
+                    >
+                      {svc.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </nav>
+
+        {/* Right side: Shop CTA + Mobile toggle */}
+        <div className="flex items-center gap-3">
+          <a
+            className="rounded-full px-6 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(24,166,58,0.4)]"
+            href="/shop"
+            style={{ background: 'linear-gradient(90deg, var(--brand), var(--brand-strong))' }}
+          >
+            Our Shop
+          </a>
+          <button
+            className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-surface lg:hidden"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle navigation"
+          >
+            {mobileOpen ? (
+              <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </Container>
+
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div className="border-t border-white/5 bg-[#0a0a12]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            {siteConfig.navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-lg px-4 py-3 text-sm font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+                onClick={() => setMobileOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+            <button
+              className="flex items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+              onClick={() => setServicesOpen(!servicesOpen)}
+            >
+              Our Services
+              <svg
+                className={`size-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            {servicesOpen && (
+              <div className="ml-4 flex flex-col gap-1">
+                {siteConfig.services.map((svc) => (
+                  <a
+                    key={svc.href}
+                    href={svc.href}
+                    className="rounded-lg px-4 py-2.5 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {svc.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
