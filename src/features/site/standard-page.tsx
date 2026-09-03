@@ -155,7 +155,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   <div className="grid gap-8 sm:grid-cols-[0.75fr_1.25fr] sm:items-center">
                     <div className="relative mx-auto aspect-[0.75] w-full max-w-xs overflow-hidden rounded-xl">
                       <Image
-                        src="/assets/aibesbanknotenew.jpg"
+                        src="/assets/nigerian-banknotes-cover.jpg"
                         alt="Portrait of Values and Identities in the Iconography of the Nigerian Banknotes"
                         fill
                         sizes="(min-width: 640px) 35vw, 80vw"
