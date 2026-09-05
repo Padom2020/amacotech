@@ -155,10 +155,10 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   <div className="grid gap-8 sm:grid-cols-[1fr_1fr] sm:items-center">
                     <div className="relative w-full overflow-hidden rounded-xl">
                       <Image
-                        src="/assets/Nigerian Banknotes COVER.jpg"
+                        src="/assets/Portrait of Values and Identities in the Iconography of the Nigerian Banknotes.jpeg"
                         alt="The Portrait of Identity"
-                        width={2275}
-                        height={1419}
+                        width={1263}
+                        height={1600}
                         className="h-auto w-full object-contain"
                       />
                     </div>
@@ -305,10 +305,10 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   <div className="grid gap-8 sm:grid-cols-[1fr_1fr] sm:items-center">
                     <div className="relative w-full overflow-hidden rounded-xl">
                       <Image
-                        src="/assets/Nigerian Banknotes COVER.jpg"
+                        src="/assets/Portrait of Values and Identities in the Iconography of the Nigerian Banknotes.jpeg"
                         alt="The Portrait of Identity"
-                        width={2275}
-                        height={1419}
+                        width={1263}
+                        height={1600}
                         className="h-auto w-full object-contain"
                       />
                     </div>
