@@ -152,14 +152,14 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </div>
                 </section>
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
-                  <div className="grid gap-8 sm:grid-cols-[1fr_1fr] sm:items-center">
-                    <div className="relative w-full overflow-hidden rounded-xl">
+                  <div className="grid gap-8 sm:grid-cols-[0.75fr_1.25fr] sm:items-center">
+                    <div className="relative mx-auto aspect-[0.75] w-full max-w-xs overflow-hidden rounded-xl">
                       <Image
                         src="/assets/Portrait of Values and Identities in the Iconography of the Nigerian Banknotes.jpeg"
                         alt="The Portrait of Identity"
-                        width={1263}
-                        height={1600}
-                        className="h-auto w-full object-contain"
+                        fill
+                        sizes="(min-width: 640px) 35vw, 80vw"
+                        className="object-cover"
                       />
                     </div>
                     <div>
@@ -302,14 +302,14 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 </section>
 
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
-                  <div className="grid gap-8 sm:grid-cols-[1fr_1fr] sm:items-center">
-                    <div className="relative w-full overflow-hidden rounded-xl">
+                  <div className="grid gap-8 sm:grid-cols-[0.75fr_1.25fr] sm:items-center">
+                    <div className="relative mx-auto aspect-[0.75] w-full max-w-xs overflow-hidden rounded-xl">
                       <Image
                         src="/assets/Portrait of Values and Identities in the Iconography of the Nigerian Banknotes.jpeg"
                         alt="The Portrait of Identity"
-                        width={1263}
-                        height={1600}
-                        className="h-auto w-full object-contain"
+                        fill
+                        sizes="(min-width: 640px) 35vw, 80vw"
+                        className="object-cover"
                       />
                     </div>
                     <div>
