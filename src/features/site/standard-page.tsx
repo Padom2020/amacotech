@@ -152,19 +152,19 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </div>
                 </section>
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
-                  <div className="grid gap-8 sm:grid-cols-[0.75fr_1.25fr] sm:items-center">
-                    <div className="relative mx-auto aspect-[0.75] w-full max-w-xs overflow-hidden rounded-xl">
+                  <div className="grid gap-8 sm:grid-cols-[1fr_1fr] sm:items-center">
+                    <div className="relative w-full overflow-hidden rounded-xl">
                       <Image
-                        src="/assets/nigerian-banknotes-cover.jpg"
-                        alt="Portrait of Values and Identities in the Iconography of the Nigerian Banknotes"
-                        fill
-                        sizes="(min-width: 640px) 35vw, 80vw"
-                        className="object-cover"
+                        src="/assets/Nigerian Banknotes COVER.jpg"
+                        alt="The Portrait of Identity"
+                        width={2275}
+                        height={1419}
+                        className="h-auto w-full object-contain"
                       />
                     </div>
                     <div>
                       <p className="section-kicker">Numismatic Studies</p>
-                      <h2 className="text-2xl font-black text-brand">Portrait of Values and Identities in the Iconography of the Nigerian Banknotes</h2>
+                      <h2 className="text-2xl font-black text-brand">The Portrait of Identity</h2>
                       <p className="mt-4 text-sm leading-7 text-muted">
                         An innovative book in the field of Numismatic Studies. While acknowledging
                         banknotes as legal tender for economic exchange, it focuses on exploring the
@@ -297,6 +297,38 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                           Call or WhatsApp us
                         </a>
                       </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <div className="grid gap-8 sm:grid-cols-[1fr_1fr] sm:items-center">
+                    <div className="relative w-full overflow-hidden rounded-xl">
+                      <Image
+                        src="/assets/Nigerian Banknotes COVER.jpg"
+                        alt="The Portrait of Identity"
+                        width={2275}
+                        height={1419}
+                        className="h-auto w-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <p className="section-kicker">Numismatic Studies</p>
+                      <h2 className="text-2xl font-black text-brand">The Portrait of Identity</h2>
+                      <p className="mt-4 text-sm leading-7 text-muted">
+                        An innovative book in the field of Numismatic Studies. While acknowledging
+                        banknotes as legal tender for economic exchange, it focuses on exploring the
+                        extra-economic values of the notes since 1916 till 2014, and how these values are
+                        portraits of Nigeria&apos;s nationhood.
+                      </p>
+                      <p className="mt-4 text-sm leading-7 text-muted">
+                        The different chapters in the book point to the dual meaning of banknotes as a
+                        medium of economic and extra-economic exchange and as stores of economic and
+                        extra-economic values.
+                      </p>
+                      <a href="tel:+2348076465550" className="mt-6 btn btn-primary">
+                        Order via WhatsApp
+                      </a>
                     </div>
                   </div>
                 </section>
@@ -1300,9 +1332,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </p>
                   <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {[
-                      { image: "/assets/SCIENCES Career.jpg", name: "Choosing a Career: Sciences", price: "₦1,800" },
-                      { image: "/assets/ARTS Career.jpg", name: "Choosing a Career: Arts", price: "₦1,300" },
-                      { image: "/assets/SOCIAL SCIENCES Career.jpg", name: "Choosing a Career: Social Sciences", price: "₦1,300" },
+                      { image: "/assets/choosing a career latest editions.jpeg", name: "Choosing a Career: Sciences", price: "₦1,800" },
+                      { image: "/assets/choosing a career latest editions.jpeg", name: "Choosing a Career: Arts", price: "₦1,300" },
+                      { image: "/assets/choosing a career latest editions.jpeg", name: "Choosing a Career: Social Sciences", price: "₦1,300" },
                     ].map((product) => (
                       <article key={product.name} className="glass-panel rounded-2xl p-4 text-center">
                         <div className="relative mx-auto aspect-[0.75] w-full max-w-[180px] overflow-hidden rounded-xl card">
