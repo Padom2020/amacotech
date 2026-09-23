@@ -1332,9 +1332,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </p>
                   <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {[
-                      { image: "/assets/choosing a career latest editions.jpeg", name: "Choosing a Career: Sciences", price: "₦1,800" },
-                      { image: "/assets/choosing a career latest editions.jpeg", name: "Choosing a Career: Arts", price: "₦1,300" },
-                      { image: "/assets/choosing a career latest editions.jpeg", name: "Choosing a Career: Social Sciences", price: "₦1,300" },
+                      { image: "/assets/Choosing career latest cover.jpeg", name: "Choosing a Career: Sciences", price: "₦1,800" },
+                      { image: "/assets/Choosing career latest cover.jpeg", name: "Choosing a Career: Arts", price: "₦1,300" },
+                      { image: "/assets/Choosing career latest cover.jpeg", name: "Choosing a Career: Social Sciences", price: "₦1,300" },
                     ].map((product) => (
                       <article key={product.name} className="glass-panel rounded-2xl p-4 text-center">
                         <div className="relative mx-auto aspect-[0.75] w-full max-w-[180px] overflow-hidden rounded-xl card">

@@ -25,8 +25,8 @@ const domains = [
 ];
 
 const products = [
-  { name: "CHOOSING A CAREER: SCIENCES", price: "₦1,800.00", image: "/assets/choosing a career latest editions.jpeg" },
-  { name: "CHOOSING A CAREER: ARTS", price: "₦1,300.00", image: "/assets/choosing a career latest editions.jpeg" },
+  { name: "CHOOSING A CAREER: SCIENCES", price: "₦1,800.00", image: "/assets/Choosing career latest cover.jpeg" },
+  { name: "CHOOSING A CAREER: ARTS", price: "₦1,300.00", image: "/assets/Choosing career latest cover.jpeg" },
   { name: "5 Litres Akwa Palm Oil", price: "₦6,700.00", image: "/assets/AmacotechPalmOil2.jpg" },
   { name: "3.5 Litres Akwa Palm Oil", price: "₦4,900.00", image: "/assets/AmacotechPalmOil1.jpg" },
   { name: "2 Litres Akwa Palm Oil", price: "₦3,000.00", image: "/assets/AmacotechPalmOil3.jpg" },
