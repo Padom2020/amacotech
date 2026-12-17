@@ -6,8 +6,9 @@ export const siteConfig = {
   navItems: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "/career", label: "Career" },
+    { href: "/career", label: "Career Education" },
     { href: "/partners", label: "Partners" },
+    { href: "/distributorship", label: "Distributorship" },
     { href: "/subscription", label: "Subscription" },
     { href: "/gallery", label: "Gallery" },
     { href: "/contact", label: "Contact" },
@@ -20,5 +21,6 @@ export const siteConfig = {
     { href: "/trainings", label: "Trainings" },
     { href: "/publications", label: "Publications" },
     { href: "/stage-lighting-events", label: "Stage Lighting & Event" },
+    { href: "/distributorship", label: "Distributorship" },
   ],
 };

@@ -4,25 +4,79 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Container } from "@/components/ui/container";
-import { galleryItems } from "@/config/gallery-items";
+import { generalPartners, initials, shareholders } from "@/config/people";
+import { shopCategoryTree, type ShopCategory } from "@/config/shop-categories";
+import { sharedVideos } from "@/config/videos";
 import { ContactForm } from "@/features/site/contact-form";
+
+function CategoryBranch({ nodes, depth = 0 }: { nodes: ShopCategory[]; depth?: number }) {
+  const nameSize =
+    depth === 0 ? "text-base" : depth === 1 ? "text-sm" : "text-xs uppercase tracking-wide";
+  return (
+    <ul className={depth === 0 ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "mt-3 grid gap-2"}>
+      {nodes.map((node) => (
+        <li
+          key={node.name}
+          className={
+            depth === 0
+              ? "rounded-xl border border-white/10 bg-surface p-4"
+              : "border-l border-white/10 pl-4"
+          }
+        >
+          <h3 className={`font-bold text-brand ${nameSize}`}>{node.name}</h3>
+          {node.detail ? <p className="mt-1 text-xs leading-5 text-muted">{node.detail}</p> : null}
+          {node.children ? <CategoryBranch nodes={node.children} depth={depth + 1} /> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function People({ heading, people }: { heading: string; people: typeof shareholders }) {
+  return (
+    <section className="rounded-2xl glass-panel p-6 sm:p-8">
+      <h2 className="text-2xl font-black text-brand">{heading}</h2>
+
+      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {people.map((person) => (
+          <article key={person.name} className="rounded-xl border border-white/10 p-3">
+            {person.image ? (
+              <div className="relative aspect-[1.1] overflow-hidden rounded-lg">
+                <Image src={person.image} alt={person.name} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
+              </div>
+            ) : (
+              <div className="flex aspect-[1.1] items-center justify-center rounded-lg bg-gradient-to-br from-brand/20 to-accent/20">
+                <span className="text-4xl font-black text-brand">
+                  {initials(person.name)}
+                </span>
+              </div>
+            )}
+            <h3 className="mt-3 text-sm font-bold">{person.name}</h3>
+            <p className="mt-1 text-xs font-semibold text-brand">{person.role}</p>
+            {person.bio && <p className="mt-2 text-xs leading-6 text-muted">{person.bio}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 const pages = {
   about: { title: "About Amacotech", image: "/assets/AIBES MD.jpg", intro: "Amacotech Integrated Business and Event Services (AIBES) — The Home of Solutions — brings skilled people, practical solutions, and a commitment to excellence together.", details: "" },
-  career: { title: "Career", image: "/assets/OPICC1.jpg", intro: "We help people bridge the gap between academic success and life success.", details: "Through structured career education advocacy, mentorship, and empowerment, we support informed, impactful, and fulfilled career owners who can build stronger societies. Explore the WEandHUMANITY initiative, our Good Career Choice Campaign, and the Choosing a Career book series below." },
+  career: { title: "Career Education", image: "/assets/Career Advocacy outreach.jpeg", intro: "Through structured career education advocacy, mentorship, and empowerment, we raise informed, impactful, and fulfilled career owners who can build stronger societies.", details: "Explore the WEandHUMANITY initiative, our Good Career Choice Campaign, and the Choosing a Career book series below." },
   partners: { title: "Our Partners", image: "/assets/tactical.jpeg", intro: "We work with organisations and communities to deliver meaningful results.", details: "Amacotech partners with global, goal and result-oriented companies, governmental agencies and NGOs to actualize its objectives of serving our clients and meeting their needs. Meet our general partners and partner organisations below." },
-  subscription: { title: "Subscription", image: "/assets/sub-plan (1).jpeg", intro: "Invest in palm oil, earn structured profits, and secure your financial future.", details: "Buy palm oil at discounted rates, choose between self-selling or passive investment, and grow your returns with full transparency. Explore our packages and subscribe below." },
-  gallery: { title: "Amacotech Gallery", image: "/assets/AIBES GROUP 1.jpg", intro: "Explore moments from our products, programmes, partnerships, and communities.", details: "" },
+  subscription: { title: "Akwa Palm Oil Subscription", image: "/assets/Amacotech Oil all litres.jpeg", intro: "Explore how to subscribe and track your plan with Amacotech Foods.", details: "" },
   contact: { title: "Contact Us", image: "/assets/Brand ambassadors 1.jpg", intro: "Talk to Amacotech about products, services, training, partnerships, or career education.", details: "Phone: (+234) 8076465550. Email: info@amacotechaibes.com. Visit us at No 6a/3051 Adeboye House, Sango-Eleyele express Road, Alabama bus stop, Ibadan, Oyo State, Nigeria." },
   news: { title: "News & Updates", image: "/assets/publication.jpg", intro: "Follow Amacotech news, announcements, project stories, and practical insights.", details: "Read our news and updates — from technology and research to security and industry reports." },
-  "food-production-processing": { title: "Food Production & Processing", image: "/assets/AIBES FOOD PROCESSING 4.png", intro: "Natural food products, responsible processing, and sustainable value creation.", details: "From premium honey and Akwa Palm Oil to responsible production practices, our food unit delivers natural, healthy, and sustainable products for homes and industry." },
+  "food-production-processing": { title: "Food Production & Processing", image: "/assets/food.png", intro: "Natural food products, responsible processing, and sustainable value creation.", details: "From premium honey and Akwa Palm Oil to responsible production practices, our food unit delivers natural, healthy, and sustainable products for homes and industry." },
   "ict-multimedia": { title: "ICT & Multimedia", image: "/assets/ict_mult.jpeg", intro: "Practical ICT, multimedia, and technical production solutions.", details: "Our ICT and multimedia unit takes you through an array of soft and hard skills under experienced mentoring, equipping candidates with the knowledge and skills the modern labour market requires." },
-  "career-education": { title: "Career Education", image: "/assets/career_education.jpg", intro: "Career education advocacy, mentorship, and empowerment for life beyond academic achievement.", details: "The WEandHUMANITY Career Education Advocacy and Empowerment Initiative equips students and youths across Africa and beyond with the tools to become true career owners." },
+  "career-education": { title: "Career Education", image: "/assets/Career Advocacy outreach (2).jpeg", intro: "Through structured career education advocacy, mentorship, and empowerment, we raise informed, impactful, and fulfilled career owners who can build stronger societies.", details: "The WEandHUMANITY Career Education Advocacy and Empowerment Initiative equips students and youths across Africa and beyond with the tools to become true career owners." },
   trainings: { title: "Trainings", image: "/assets/training.jpg", intro: "Hands-on learning programmes for people, teams, and communities.", details: "Amacotech delivers practical vocational and technical trainings in food processing, electronics, ICT, multimedia, stage lighting, French language, and music — equipping team members, workers, youths, and students with real-world skills." },
   publications: { title: "Publications", image: "/assets/publication.jpg", intro: "Research, guides, and knowledge resources designed for practical impact.", details: "Explore our published books and resources, including The Trinity of Love and the Choosing a Career series." },
   "stage-lighting-events": { title: "Stage Lighting & Events", image: "/assets/light_and_event.jpeg", intro: "Stage lighting, event technical support, maintenance, repair, and production expertise.", details: "We maintain, repair, service, design, programme, control, and restore stage lighting fixtures to 100% working condition. Services include event rigging, stage management, lighting design and installation, and technical production support." },
-  shop: { title: "Our Shop", image: "/assets/AmacotechPalmOil2.jpg", intro: "Explore Amacotech products across food, electronics, and stage-lighting solutions.", details: "Shop categories include Food — edible oil and natural honey; Electronics — stage lighting fixtures; and specialist lighting ranges such as moving heads and non-moving heads. Order via WhatsApp at (+234) 8076465550 or browse our online shop." },
-  weandhumanity: { title: "WEandHUMANITY", image: "/assets/Trinity of LoveF.png", intro: "Career Education Advocacy and Empowerment Initiative", details: "The first edition of the ‘Read to Renew and Enrich Your Mind’ initiative — The Trinity of Love Book Review Competition — is organised by WEandHUMANITY." },
+  shop: { title: "Our Shop", image: "/assets/Amacotech new oil bottles 750ml.jpeg", intro: "Explore Amacotech products across food, electronics, and stage-lighting solutions.", details: "Shop categories include Food — edible oil and natural honey; Electronics — stage lighting fixtures; and specialist lighting ranges such as moving heads and non-moving heads. Order via WhatsApp at (+234) 8076465550 or browse our online shop." },
+  distributorship: { title: "Distributorship", image: "/assets/Amacotech new oil bottles 750ml.jpeg", intro: "Become a certified distributor of AMACOTECH AKWA PALM OIL and grow a sustainable business.", details: "Join Amacotech Foods — a division of Amacotech Integrated Business and Event Services — as a distributorship partner and distribute premium, NAFDAC-certified Akwa Palm Oil across your territory." },
+  weandhumanity: { title: "WEandHUMANITY", image: "/assets/The Trinity of love book.jpeg", intro: "Career Education Advocacy and Empowerment Initiative", details: "The first edition of the ‘Read to Renew and Enrich Your Mind’ initiative — The Trinity of Love Book Review Competition — is organised by WEandHUMANITY." },
 } as const;
 
 export type SitePageSlug = keyof typeof pages;
@@ -37,7 +91,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="relative isolate overflow-hidden bg-black py-24 text-white sm:py-32">
           <Image src={page.image} alt="" fill priority className="-z-10 object-cover opacity-45" />
           <div className="absolute inset-0 -z-10 bg-black/55" />
@@ -53,15 +107,6 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
             {slug === "contact" ? (
               <div className="mx-auto mt-10 max-w-2xl text-left">
                 <ContactForm />
-              </div>
-            ) : null}
-            {slug === "gallery" ? (
-              <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {galleryItems.map((item) => (
-                  <div key={item.image} className="relative aspect-[1.25] overflow-hidden rounded-2xl shadow-lg">
-                    <Image src={item.image} alt={item.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                ))}
               </div>
             ) : null}
             {slug === "weandhumanity" ? (
@@ -118,7 +163,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   <div className="grid gap-8 sm:grid-cols-[0.75fr_1.25fr] sm:items-center">
                     <div className="relative mx-auto aspect-[0.75] w-full max-w-xs overflow-hidden rounded-xl">
                       <Image
-                        src="/assets/choosing a career book.jpeg"
+                        src="/assets/choosing a career latest editions.jpeg"
                         alt="Choosing a Career: A Professional Guide"
                         fill
                         sizes="(min-width: 640px) 35vw, 80vw"
@@ -258,7 +303,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   <div className="grid gap-8 sm:grid-cols-[0.75fr_1.25fr] sm:items-center">
                     <div className="relative mx-auto aspect-[0.75] w-full max-w-xs overflow-hidden rounded-xl">
                       <Image
-                        src="/assets/choosing a career book.jpeg"
+                        src="/assets/choosing a career latest editions.jpeg"
                         alt="Choosing a Career: A Professional Guide"
                         fill
                         sizes="(min-width: 640px) 35vw, 80vw"
@@ -382,6 +427,29 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </p>
                 </section>
 
+                <section className="rounded-2xl bg-surface p-6 sm:p-8">
+                  <p className="section-kicker">Parent Company</p>
+                  <h2 className="mt-2 text-2xl font-black text-brand">Amacotech Global Enterprise Network Ltd</h2>
+                  <p className="mt-4 text-sm leading-7 text-muted">
+                    Every Amacotech subsidiary brand — Amacotech Foods (Akwa Palm Oil and Natural
+                    Honey), Amacotech Lighting Solutions, Career Education, and our events and ICT
+                    services — operates under the mother company{' '}
+                    <strong className="text-foreground">Amacotech Global Enterprise Network Ltd.</strong>
+                  </p>
+                  <div className="relative mt-6 aspect-[1.6] overflow-hidden rounded-xl">
+                    <Image
+                      src="/assets/amacotech global enterprise network parent brand.jpeg"
+                      alt="Amacotech Global Enterprise Network Ltd parent brand"
+                      fill
+                      sizes="(min-width: 768px) 80vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+
+                <People heading="Shareholders" people={shareholders} />
+                <People heading="General Partners" people={generalPartners} />
+                </section>
+
                 <section className="rounded-2xl bg-brand-soft p-6 sm:p-8">
                   <h2 className="text-2xl font-black text-brand">What We Offer</h2>
                   <ul className="mt-4 grid gap-4 text-sm leading-7 text-muted sm:grid-cols-2">
@@ -429,13 +497,13 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 <section className="overflow-hidden rounded-2xl glass-panel">
                   <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
                     <div className="relative min-h-80 bg-gradient-to-br from-brand/20 to-accent/20">
-                      <Image src="/assets/AIBES MD.jpg" alt="Anthony A. Akpan — Managing Partner" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                      <Image src="/assets/AIBES MD.jpg" alt="Anthony Akpan — CEO / Managing Director" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                     </div>
                     <div className="p-6 sm:p-8">
                       <p className="section-kicker">Leadership</p>
-                      <h2 className="mt-2 text-3xl font-black text-brand">Anthony A. Akpan</h2>
+                      <h2 className="mt-2 text-3xl font-black text-brand">Anthony Akpan</h2>
                       <p className="mt-2 text-sm font-bold text-foreground">
-                        Managing Partner / Stage Lighting Technician
+                        CEO / Managing Director / Stage Lighting Technician
                       </p>
                       <p className="mt-5 text-sm leading-7 text-muted">
                         Anthony Akpan leads Amacotech with a vision to revolutionize the world of
@@ -449,9 +517,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                         &ldquo;One way to know that you&apos;re in a wrong career path is when time
                         becomes the parameter for measuring your performance rather than results.&rdquo;
                       </p>
-                      <a href="/contact" className="mt-6 btn btn-primary">
+                      <Link href="/contact" className="mt-6 btn btn-primary">
                         Get in Touch
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </section>
@@ -500,12 +568,12 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                     value for money.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3">
-                    <a href="/" className="btn btn-primary">
+                    <Link href="/" className="btn btn-primary">
                       Learn About Our Products
-                    </a>
-                    <a href="/partners" className="btn btn-ghost border border-brand text-brand">
+                    </Link>
+                    <Link href="/partners" className="btn btn-ghost border border-brand text-brand">
                       Our Partners
-                    </a>
+                    </Link>
                   </div>
                 </section>
               </div>
@@ -516,11 +584,19 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   <p className="section-kicker">Career Education</p>
                   <h2 className="mt-2 text-2xl font-black text-brand">Beyond Academic Success</h2>
                   <p className="mt-4 text-sm leading-7 text-muted">
-                    We empower individuals to bridge the gap between academic success and life success,
-                    becoming informed, impactful, and fulfilled career owners capable of creating
-                    stronger societies and building a better humanity.
+                    Our main focus here is to empower individuals to bridge the gap between academic
+                    success and life success, thereby becoming informed, impactful, and fulfilled career
+                    owners, capable of creating stronger societies that can build a better humanity
+                    through structured career education advocacy, mentorship, and empowerment.
                   </p>
                   <p className="mt-4 text-sm leading-7 text-muted">
+                    All our career education information, programmes, and resources live on the
+                    WEandHUMANITY initiative page.
+                  </p>
+                  <Link href="/weandhumanity" className="mt-5 inline-flex btn btn-primary">
+                    Explore WEandHUMANITY
+                  </Link>
+                  <p className="mt-6 text-sm leading-7 text-muted">
                     Right career decisions give direction to talents, determine the productivity of
                     societies, and influence the future of humanity. Today offers a singular opportunity
                     to make one of life&apos;s most transforming decisions — the decision about your
@@ -548,7 +624,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 <section className="overflow-hidden rounded-2xl glass-panel">
                   <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
                     <div className="relative min-h-80 bg-gradient-to-br from-brand/20 to-accent/20">
-                      <Image src="/assets/OPICC1.jpg" alt="WEandHUMANITY career education advocacy session" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                      <Image src="/assets/Career Advocacy outreach.jpeg" alt="WEandHUMANITY career education advocacy session" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                     </div>
                     <div className="p-6 sm:p-8">
                       <p className="section-kicker">Our Initiative</p>
@@ -564,9 +640,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                         students, parents, teachers, mentors, and institutions toward conscious and
                         fulfilling career paths.
                       </p>
-                      <a href="/weandhumanity" className="mt-6 btn btn-primary">
+                      <Link href="/weandhumanity" className="mt-6 btn btn-primary">
                         Explore WEandHUMANITY
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </section>
@@ -582,9 +658,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                     These free sessions bring career education directly to classrooms, empowering the
                     next generation of students and youths to make informed choices about their futures.
                   </p>
-                  <a href="/contact" className="mt-6 btn btn-primary">
+                  <Link href="/contact" className="mt-6 btn btn-primary">
                     Invite Us to Your School
-                  </a>
+                  </Link>
                 </section>
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
                   <h2 className="text-2xl font-black text-brand">Careers in Our Communities</h2>
@@ -594,10 +670,10 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </p>
                   <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     {[
-                      { image: "/assets/career regina ceali 1.jpg", alt: "Career education outreach with students" },
-                      { image: "/assets/career school 1.jpg", alt: "Career education school group" },
-                      { image: "/assets/Career st Anthony 1.jpg", alt: "Career education presentation at a school" },
-                      { image: "/assets/career st colu,ba youths 1.jpg", alt: "Career education programme with young people" },
+                      { image: "/assets/Career Advocacy outreach.jpeg", alt: "Career education outreach" },
+                      { image: "/assets/Career Advocacy outreach (2).jpeg", alt: "Career advocacy session" },
+                      { image: "/assets/Career Advocacy outreach church.jpeg", alt: "Career outreach at a church" },
+                      { image: "/assets/Choosing a career flyer.jpeg", alt: "Choosing a Career flyer" },
                     ].map((item) => (
                       <div key={item.image} className="relative aspect-[1.25] overflow-hidden rounded-xl">
                         <Image src={item.image} alt={item.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
@@ -609,7 +685,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   <div className="grid gap-8 sm:grid-cols-[0.75fr_1.25fr] sm:items-center">
                     <div className="relative mx-auto aspect-[0.75] w-full max-w-xs overflow-hidden rounded-xl">
                       <Image
-                        src="/assets/choosing a career book.jpeg"
+                        src="/assets/choosing a career latest editions.jpeg"
                         alt="Choosing a Career: A Professional Guide"
                         fill
                         sizes="(min-width: 640px) 35vw, 80vw"
@@ -657,7 +733,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 <section className="overflow-hidden rounded-2xl glass-panel">
                   <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
                     <div className="relative min-h-80 bg-gradient-to-br from-brand/20 to-accent/20">
-                      <Image src="/assets/career_education.jpg" alt="WEandHUMANITY career education advocacy" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                      <Image src="/assets/Career Advocacy outreach (2).jpeg" alt="WEandHUMANITY career education advocacy" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                     </div>
                     <div className="p-6 sm:p-8">
                       <p className="section-kicker">About Us</p>
@@ -747,12 +823,12 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                     <li>• Invite us to your school or organization for a customized career education seminar.</li>
                   </ul>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a href="/weandhumanity" className="btn btn-primary">
+                    <Link href="/weandhumanity" className="btn btn-primary">
                       Explore WEandHUMANITY
-                    </a>
-                    <a href="/contact" className="btn btn-ghost border border-brand text-brand">
+                    </Link>
+                    <Link href="/contact" className="btn btn-ghost border border-brand text-brand">
                       Contact Us
-                    </a>
+                    </Link>
                   </div>
                 </section>
 
@@ -774,7 +850,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 <section className="overflow-hidden rounded-2xl glass-panel">
                   <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
                     <div className="relative min-h-80 bg-gradient-to-br from-brand/20 to-accent/20">
-                      <Image src="/assets/AIBES FOOD PROCESSING 4.png" alt="Amacotech food production and processing" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                      <Image src="/assets/Amacotech new honey bottles.jpeg" alt="Amacotech natural honey" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
                     </div>
                     <div className="p-6 sm:p-8">
                       <p className="section-kicker">Food Production</p>
@@ -828,21 +904,20 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                       </ul>
                       <h3 className="mt-6 text-lg font-black text-foreground">Available pack sizes for wholesale and retail</h3>
                       <ul className="mt-3 grid gap-1.5 text-sm leading-7 text-muted sm:grid-cols-2">
-                        <li>• 5 litres – 6pcs per carton</li>
-                        <li>• 3.5 litres – 6pcs per carton</li>
-                        <li>• 3 litres – 6pcs per carton</li>
-                        <li>• 2 litres – 6pcs per carton</li>
-                        <li>• 1000ml – 16pcs per carton</li>
-                        <li>• 750ml – 16pcs per carton</li>
-                        <li>• 25 litres on demand</li>
+                        <li>• 5 litres</li>
+                        <li>• 3.5 litres</li>
+                        <li>• 2 litres</li>
+                        <li>• 1 litre</li>
+                        <li>• 750ml</li>
+                        <li>• Bulk sizes on demand</li>
                       </ul>
                     </div>
                     <div className="grid gap-4">
                       <div className="relative aspect-[1.4] overflow-hidden rounded-xl">
-                        <Image src="/assets/AmacotechPalmOil2.jpg" alt="Amacotech Akwa Palm Oil" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                        <Image src="/assets/Amacotech Oil all litres.jpeg" alt="Amacotech Akwa Palm Oil" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                       </div>
                       <div className="relative aspect-[1.4] overflow-hidden rounded-xl">
-                        <Image src="/assets/palm oil.jpg" alt="Palm oil production" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                        <Image src="/assets/amacotech oil new flyer design.jpeg" alt="Amacotech Akwa Palm Oil bottles" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                       </div>
                     </div>
                   </div>
@@ -858,9 +933,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-3">
-                      <a href="/shop" className="btn btn-primary">
+                      <Link href="/shop" className="btn btn-primary">
                         Visit Our Shop
-                      </a>
+                      </Link>
                       <a href="tel:+2348076465550" className="btn btn-ghost border border-brand text-brand">
                         (+234) 8076465550
                       </a>
@@ -901,9 +976,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                         Knowledge and skills are readily available for those who are interested — under
                         experienced mentoring that prepares you for real-world application.
                       </p>
-                      <a href="/contact" className="mt-6 btn btn-primary">
+                      <Link href="/contact" className="mt-6 btn btn-primary">
                         Enquire About Training
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </section>
@@ -929,7 +1004,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 <section className="grid gap-5 sm:grid-cols-2">
                   {[
                     { image: "/assets/training.jpg", title: "Vocational & Technical Training" },
-                    { image: "/assets/stacking tomatoes 1.jpg", title: "Hands-On Practical Sessions" },
+                    { image: "/assets/stacking tomatoes.jpg", title: "Hands-On Practical Sessions" },
                   ].map((item) => (
                     <div key={item.title} className="overflow-hidden rounded-2xl glass-panel">
                       <div className="relative aspect-[1.5]">
@@ -951,9 +1026,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                     <li>• Stage lighting design, programming and control</li>
                     <li>• Youths training in vocational skills and empowerment</li>
                   </ul>
-                  <a href="/contact" className="mt-6 btn btn-primary">
+                  <Link href="/contact" className="mt-6 btn btn-primary">
                     Enquire About Our Trainings
-                  </a>
+                  </Link>
                 </section>
               </div>
             ) : null}
@@ -1006,18 +1081,101 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                     <li>• Sound systems</li>
                   </ul>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a href="/shop" className="btn btn-primary">
-                      Shop Lighting Fixtures
-                    </a>
+                    <Link href="/shop#stage-lighting-fixtures" className="btn btn-primary">
+                      Shop Stage Lighting Fixtures
+                    </Link>
                     <a href="tel:+2348076465550" className="btn btn-ghost border border-brand text-brand">
                       Book Our Services
                     </a>
+                  </div>
+                </section>
+
+                <section className="overflow-hidden rounded-2xl glass-panel">
+                  <div className="p-6 sm:p-8">
+                    <p className="section-kicker">Amacotech Lighting Solutions</p>
+                    <h2 className="mt-2 text-3xl font-black text-brand">
+                      Stage Lighting Repairs &amp; PCB Schematic Reading and Diagnosis
+                    </h2>
+                    <p className="mt-4 text-sm leading-7 text-muted">
+                      <strong className="text-foreground">AMACOTECH LIGHTING SOLUTIONS</strong> —
+                      our stage lighting repair clinic uses PCB schematic reading and diagnosis to
+                      restore moving head lights, non-moving head lights, LED wall washers, smoke
+                      machines, follow spots, and more to 100% working condition.
+                    </p>
+                    <p className="mt-4 text-sm leading-7 text-muted">
+                      We diagnose faulted power supplies, lamp drivers, PCBs, stepper motor circuits,
+                      encoders, and control sensors — reading circuit schematics to trace the exact
+                      fault, replace the failed component, and return each fixture to professional
+                      operating standard.
+                    </p>
+                  </div>
+                  <div className="mt-2 grid gap-5 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
+                    {[
+                      { image: "/assets/lighting repairs.jpeg", name: "Stage Lighting Repairs & Diagnosis" },
+                      { image: "/assets/lighting gallery 2.jpeg", name: "Amacotech Lighting Solutions" },
+                      { image: "/assets/stage and lightnig.jpeg", name: "Live Event Lighting & Production" },
+                      { image: "/assets/light_and_event.jpeg", name: "Performance Lighting Setup" },
+                      { image: "/assets/Amacotech lighting component.jpeg", name: "PCB Schematic Reading & Component Repair" },
+                      { image: "/assets/repair_and_maintenance.jpeg", name: "Lighting Fixture Maintenance" },
+                    ].map((item) => (
+                      <article key={item.name} className="overflow-hidden rounded-xl border border-white/10">
+                        <div className="relative aspect-[1.4] overflow-hidden bg-surface">
+                          <Image src={item.image} alt={item.name} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+                        </div>
+                        <h3 className="px-4 py-3 text-sm font-bold">{item.name}</h3>
+                      </article>
+                    ))}
+                  </div>
+                  <p className="px-6 pb-6 text-xs text-muted sm:px-8 sm:pb-8">
+                    More AMACOTECH LIGHTING SOLUTIONS gallery photos coming soon.
+                  </p>
+                </section>
+
+                <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <p className="section-kicker">Amacotech Publicity</p>
+                  <h2 className="mt-2 text-2xl font-black text-brand">Lighting Clinic Videos</h2>
+                  <p className="mt-3 text-sm leading-7 text-muted">
+                    Watch how our lighting clinic maintains, repairs, services, designs, programmes,
+                    controls, trains, and restores stage lighting fixtures to 100% working condition.
+                  </p>
+                  <div className="mt-6 grid gap-5 md:grid-cols-3">
+                    {sharedVideos.map((video) => (
+                      <article key={video.url} className="overflow-hidden rounded-xl border border-white/10">
+                        <div className="relative aspect-video">
+                          <iframe
+                            src={video.url}
+                            title={video.title}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="absolute inset-0 h-full w-full border-0"
+                          />
+                        </div>
+                        <h3 className="px-4 py-3 text-sm font-bold">{video.title}</h3>
+                      </article>
+                    ))}
                   </div>
                 </section>
               </div>
             ) : null}
             {slug === "partners" ? (
               <div className="mt-10 grid gap-8 text-left">
+                <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <p className="section-kicker">Parent Company</p>
+                  <h2 className="mt-2 text-2xl font-black text-brand">Amacotech Global Enterprise Network Ltd</h2>
+                  <p className="mt-4 text-sm leading-7 text-muted">
+                    Every Amacotech subsidiary brand — Amacotech Foods (Akwa Palm Oil and Natural Honey),
+                    Amacotech Lighting Solutions, Career Education, and our events and ICT services —
+                    operates under the mother company{" "}
+                    <strong className="text-foreground">Amacotech Global Enterprise Network Ltd</strong>.
+                  </p>
+                  <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
+                    <Image src="/assets/amacotech global enterprise network parent brand.jpeg" alt="Amacotech Global Enterprise Network Ltd" width={1200} height={800} className="h-auto w-full object-cover" />
+                  </div>
+                </section>
+
+                <People heading="Shareholders" people={shareholders} />
+                <People heading="General Partners" people={generalPartners} />
+
                 <section className="rounded-2xl bg-surface p-6 sm:p-8">
                   <p className="section-kicker">Our Partners</p>
                   <h2 className="mt-2 text-2xl font-black text-brand">Global, Goal and Result-Oriented</h2>
@@ -1054,31 +1212,6 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </a>
                 </section>
 
-                <section className="rounded-2xl glass-panel p-6 sm:p-8">
-                  <h2 className="text-2xl font-black text-brand">Our General Partners</h2>
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    The people who help drive our products, services, and community programmes forward.
-                  </p>
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {[
-                      { image: "/assets/Oladejo.jpeg", name: "Oladejo Augustine Bimbola", role: "Sales Manager / General Partner", bio: "Engineer and entrepreneur in poultry farming for egg and meat production." },
-                      { image: "/assets/Godwin akpan.jpg", name: "Godwin Akpan", role: "International Business Manager / General Partner", bio: "CEO, Community Farmers Multi-Purpose Cooperative Society Ltd / United Human Services Center, Illinois, Chicago, USA." },
-                      { image: "/assets/dr patric uko.jpg", name: "Dr Patrick J. Uko", role: "Logistic Manager / General Partner", bio: "CEO, Credo farms MPCS, Oku-Abak, Abak, Akwa Ibom State." },
-                      { image: "/assets/Bassey.jpg", name: "Mr Eugene Bassey", role: "ICT / Web Development Manager / General Partner", bio: "Overseeing Amacotech's ICT and web presence." },
-                      { image: "/assets/eigbedion.jpeg", name: "Eigbedion Gregory", role: "Sales Manager / General Partner", bio: "Strategic Economist." },
-                    ].map((partner) => (
-                      <article key={partner.name} className="rounded-xl border border-white/10 p-3">
-                        <div className="relative aspect-[1.1] overflow-hidden rounded-lg">
-                          <Image src={partner.image} alt={partner.name} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                        </div>
-                        <h3 className="mt-3 text-sm font-bold">{partner.name}</h3>
-                        <p className="mt-1 text-xs font-semibold text-brand">{partner.role}</p>
-                        <p className="mt-2 text-xs leading-6 text-muted">{partner.bio}</p>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-
                 <section className="overflow-hidden rounded-2xl glass-panel">
                   <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
                     <div className="relative min-h-80 bg-gradient-to-br from-brand/20 to-accent/20">
@@ -1099,12 +1232,12 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                         <footer className="mt-3 text-sm font-bold text-brand">— Anthony A. A.</footer>
                       </blockquote>
                       <div className="mt-6 flex flex-wrap gap-3">
-                        <a href="/career" className="btn btn-primary">
+                        <Link href="/career" className="btn btn-primary">
                           Explore Career Education
-                        </a>
-                        <a href="/contact" className="btn btn-ghost border border-brand text-brand">
+                        </Link>
+                        <Link href="/contact" className="btn btn-ghost border border-brand text-brand">
                           Partner With Us
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -1112,116 +1245,28 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
               </div>
             ) : null}
             {slug === "subscription" ? (
-              <div className="mt-10 grid gap-8 text-left">
-                <section className="rounded-2xl bg-surface p-6 sm:p-8">
-                  <p className="section-kicker">Amacotech Akwa Palm Oil</p>
-                  <h2 className="mt-2 text-2xl font-black text-brand">Why Invest in the Amacotech Subscription Plan?</h2>
-                  <ul className="mt-5 grid gap-3 text-sm leading-7 text-muted sm:grid-cols-2">
-                    <li>Buy palm oil at discounted rates and increase your profit margin.</li>
-                    <li>Choose between self-selling or passive investment.</li>
-                    <li>Earn 2% monthly interest on reinvested savings.</li>
-                    <li>Track your investment with full transparency.</li>
-                    <li>Backed by legal agreements and secure transactions.</li>
-                  </ul>
-                </section>
-
-                <section className="overflow-hidden rounded-2xl glass-panel">
-                  <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
-                    <div className="relative min-h-80 bg-gradient-to-br from-brand/20 to-accent/20">
-                      <Image src="/assets/sub-plan (2).jpeg" alt="Amacotech Akwa Palm Oil subscription plan" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-                    </div>
-                    <div className="p-6 sm:p-8">
-                      <p className="section-kicker">How It Works</p>
-                      <h2 className="mt-2 text-3xl font-black text-brand">A Simple and Transparent Process</h2>
-                      <ol className="mt-5 grid gap-3 text-sm leading-7 text-muted">
-                        <li><strong className="text-foreground">Choose Your Subscription Package</strong> – Select a plan that fits your budget.</li>
-                        <li><strong className="text-foreground">Make a Secure Payment</strong> – Complete your payment and receive confirmation.</li>
-                        <li><strong className="text-foreground">Get Your Allocated Palm Oil</strong> – Your oil is stored and available for collection or resale.</li>
-                        <li><strong className="text-foreground">Sell &amp; Earn</strong> – Sell the oil yourself or let Amacotech handle it.</li>
-                        <li><strong className="text-foreground">Save &amp; Reinvest</strong> – Keep part of your earnings and earn 2% interest monthly.</li>
-                        <li><strong className="text-foreground">Track Your Investment</strong> – Monitor transactions via our dashboard.</li>
-                        <li><strong className="text-foreground">Enjoy Transparent Payouts</strong> – Receive monthly earnings securely.</li>
-                      </ol>
-                    </div>
-                  </div>
-                </section>
-
-                <section className="rounded-2xl glass-panel p-6 sm:p-8">
-                  <h2 className="text-2xl font-black text-brand">Subscription Packages &amp; Benefits</h2>
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                    {[
-                      { plan: "₦50,000", qty: "16L", discount: "₦15/L", profit: "₦800", roi: "₦3,750" },
-                      { plan: "₦100,000", qty: "33L", discount: "₦15/L", profit: "₦1,650", roi: "₦7,575" },
-                    ].map((pkg) => (
-                      <article key={pkg.plan} className="rounded-xl border border-white/10 bg-surface p-6">
-                        <p className="text-3xl font-black text-brand">{pkg.plan}</p>
-                        <dl className="mt-4 grid gap-2 text-sm text-muted">
-                          <div className="flex justify-between"><dt>Oil Quantity</dt><dd className="font-bold text-foreground">{pkg.qty}</dd></div>
-                          <div className="flex justify-between"><dt>Discount</dt><dd className="font-bold text-foreground">{pkg.discount}</dd></div>
-                          <div className="flex justify-between"><dt>Profit from Resale</dt><dd className="font-bold text-foreground">{pkg.profit}</dd></div>
-                          <div className="flex justify-between"><dt>Total ROI</dt><dd className="font-bold text-foreground">{pkg.roi}</dd></div>
-                        </dl>
-                      </article>
-                    ))}
-                  </div>
-                  <p className="mt-5 text-xs text-muted">
-                    Investment packages can be upgraded anytime. Contact us for the full schedule and current availability.
-                  </p>
-                </section>
-
-                <section className="rounded-2xl glass-panel p-6 sm:p-8">
-                  <h2 className="text-2xl font-black text-brand">Investment Security &amp; Protection</h2>
-                  <ul className="mt-5 grid gap-3 text-sm leading-7 text-muted sm:grid-cols-2">
-                    <li><strong className="text-foreground">Legal Agreements</strong> – Every investor signs a binding contract.</li>
-                    <li><strong className="text-foreground">Trackable Transactions</strong> – View real-time earnings and reports.</li>
-                    <li><strong className="text-foreground">Secure Payment System</strong> – All payments are processed safely.</li>
-                    <li><strong className="text-foreground">Customer Support</strong> – Our team is always available to assist.</li>
-                  </ul>
-                </section>
-
-                <section className="rounded-2xl glass-panel p-6 sm:p-8">
-                  <h2 className="text-2xl font-black text-brand">What Our Investors Say</h2>
-                  <div className="mt-6 grid gap-5 md:grid-cols-3">
-                    <blockquote className="rounded-xl border-l-4 border-brand bg-surface p-5 text-sm leading-7 text-muted">
-                      &ldquo;I made my first profit in just one month!&rdquo;
-                      <footer className="mt-3 text-sm font-bold text-brand">— A. Johnson</footer>
-                    </blockquote>
-                    <blockquote className="rounded-xl border-l-4 border-brand bg-surface p-5 text-sm leading-7 text-muted">
-                      &ldquo;Amacotech&apos;s resale option gave me stress-free earnings!&rdquo;
-                      <footer className="mt-3 text-sm font-bold text-brand">— R. Emmanuel</footer>
-                    </blockquote>
-                    <blockquote className="rounded-xl border-l-4 border-brand bg-surface p-5 text-sm leading-7 text-muted">
-                      &ldquo;This is the best investment decision I&apos;ve made!&rdquo;
-                      <footer className="mt-3 text-sm font-bold text-brand">— C. Okechukwu</footer>
-                    </blockquote>
-                  </div>
-                </section>
-
-                <section className="overflow-hidden rounded-2xl glass-panel">
-                  <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
-                    <div className="relative min-h-80 bg-gradient-to-br from-brand/20 to-accent/20">
-                      <Image src="/assets/subsrciption form.jpeg" alt="Amacotech subscription form" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-                    </div>
-                    <div className="p-6 sm:p-8">
-                      <p className="section-kicker">Get Started</p>
-                      <h2 className="mt-2 text-3xl font-black text-brand">Subscribe Now</h2>
-                      <p className="mt-4 text-sm leading-7 text-muted">
-                        Complete our subscription form to start your investment journey. Kindly fill the
-                        form — check the contact address for details. We welcome you to a smarter way of
-                        buying, selling, and saving with AMACOTECH AKWA PALM OIL.
-                      </p>
-                      <div className="mt-6 flex flex-wrap gap-3">
-                        <a href="/contact" className="btn btn-primary">
-                          Fill the Subscription Form
-                        </a>
-                        <a href="tel:+2348076465550" className="btn btn-ghost border border-brand text-brand">
-                          (+234) 8076465550
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-              </div>
+              <section className="rounded-2xl glass-panel p-6 text-left sm:p-9">
+                <p className="section-kicker">Subscription overview</p>
+                <h2 className="mt-3 text-3xl font-black">How the plan works</h2>
+                <ol className="my-7 grid gap-5 sm:grid-cols-3">
+                  {[
+                    ["Compare plans", "Review the current palm oil packages, costs and terms on the subscriber portal."],
+                    ["Subscribe", "Choose a plan and follow the registration steps on the portal."],
+                    ["Track your plan", "Sign in to check your subscription status and follow updates."],
+                  ].map(([title, description], index) => (
+                    <li key={title} className="border-t border-white/15 pt-4">
+                      <span className="font-mono text-accent">0{index + 1}</span>
+                      <h3 className="mt-2 font-bold">{title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+                    </li>
+                  ))}
+                </ol>
+                <a href="https://www.invest.amacotechglobal.com" className="btn btn-primary">Open subscriber portal</a>
+                <p className="mt-4 text-sm text-muted">
+                  Need help accessing the portal?{" "}
+                  <Link href="/contact" className="font-bold underline underline-offset-4">Contact Amacotech</Link>
+                </p>
+              </section>
             ) : null}
             {slug === "shop" ? (
               <div className="mt-10 grid gap-8 text-left">
@@ -1248,22 +1293,17 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 </section>
 
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    {[
-                      { name: "Food", detail: "Akwa Palm Oil and Natural Honey — edible oil and natural food products" },
-                      { name: "Books", detail: "Career education, motivational, and leadership books" },
-                      { name: "Stage Lighting Fixtures", detail: "Moving heads, non-moving heads, LED washers, and beam fixtures" },
-                      { name: "Stage Lighting Spares", detail: "SMPS, lamp drivers, PCBs, stepper motors, encoders, lamps, and sensors" },
-                    ].map((cat) => (
-                      <div key={cat.name} className="rounded-xl border border-white/10 bg-surface p-4">
-                        <h3 className="font-bold text-brand">{cat.name}</h3>
-                        <p className="mt-1 text-xs leading-5 text-muted">{cat.detail}</p>
-                      </div>
-                    ))}
+                  <h2 className="text-2xl font-black text-brand">Shop Categories</h2>
+                  <p className="mt-3 text-sm leading-7 text-muted">
+                    Browse by main category, subcategory, and specific product range.
+                  </p>
+                  <div className="mt-6">
+                    <CategoryBranch nodes={shopCategoryTree} />
                   </div>
                 </section>
 
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <p className="section-kicker">Food › Edible Oil</p>
                   <h2 className="text-2xl font-black text-brand">Amacotech Akwa Palm Oil</h2>
                   <p className="mt-3 text-sm leading-7 text-muted">
                     Produced and packaged fresh, certified by NAFDAC. Natural and healthy, without
@@ -1272,12 +1312,11 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </p>
                   <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {[
-                      { image: "/assets/AmacotechPalmOil2.jpg", name: "5 Litres Akwa Palm Oil", price: "₦6,700", detail: "6 pieces per carton" },
-                      { image: "/assets/AmacotechPalmOil1.jpg", name: "3.5 Litres Akwa Palm Oil", price: "₦4,900", detail: "6 pieces per carton" },
-                      { image: "/assets/AmacotechPalmOil4.jpg", name: "3 Litres Akwa Palm Oil", price: "₦4,500", detail: "6 pieces per carton" },
-                      { image: "/assets/AmacotechPalmOil3.jpg", name: "2 Litres Akwa Palm Oil", price: "₦3,000", detail: "6 pieces per carton" },
-                      { image: "/assets/amacotechAKWApalmOIL.jpg", name: "1 Litre Akwa Palm Oil", price: "₦1,420", detail: "16 pieces per carton" },
-                      { image: "/assets/AmacotechPalmOil2.jpg", name: "750ml Akwa Palm Oil", price: "₦1,200", detail: "16 pieces per carton" },
+                      { image: "/assets/amacotech oil bottle  5 litres.jpeg", name: "5 Litres Akwa Palm Oil", price: "₦13,000", detail: "New brand packaging" },
+                      { image: "/assets/Amacotech oil bottle 3.5ltr.jpeg", name: "3.5 Litres Akwa Palm Oil", price: "₦11,500", detail: "New brand packaging" },
+                      { image: "/assets/Amacotech bottle oil 2ltr.jpeg", name: "2 Litres Akwa Palm Oil", price: "₦6,000", detail: "New brand packaging" },
+                      { image: "/assets/amacotech oil bottles 1ltre.jpeg", name: "1 Litre Akwa Palm Oil", price: "₦3,500", detail: "New brand packaging" },
+                      { image: "/assets/Amacotech new oil bottles 750ml.jpeg", name: "750ml Akwa Palm Oil", price: "₦2,600", detail: "New brand packaging" },
                     ].map((product) => (
                       <article key={product.name} className="glass-panel rounded-2xl p-4 text-center">
                         <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-xl card">
@@ -1295,6 +1334,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 </section>
 
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <p className="section-kicker">Food › Natural Honey</p>
                   <h2 className="text-2xl font-black text-brand">Amacotech Natural Honey</h2>
                   <p className="mt-3 text-sm leading-7 text-muted">
                     Processed directly from healthy and highly productive bees. Our honey is of high
@@ -1306,8 +1346,8 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </p>
                   <div className="mt-6 grid gap-5 sm:grid-cols-2">
                     {[
-                      { image: "/assets/AmacotechHoney1.jpg", name: "Amacotech Natural Honey (Large)", price: "₦1,850" },
-                      { image: "/assets/AmacotechHoney2.jpg", name: "Amacotech Natural Honey (Small)", price: "₦1,200" },
+                      { image: "/assets/Amacotech new honey bottles.jpeg", name: "Amacotech Natural Honey (Large)", price: "₦1,850" },
+                      { image: "/assets/Amacotech new honey bottles.jpeg", name: "Amacotech Natural Honey (Small)", price: "₦1,200" },
                     ].map((product) => (
                       <article key={product.name} className="glass-panel rounded-2xl p-4 text-center">
                         <div className="relative mx-auto aspect-square w-full max-w-[200px] overflow-hidden rounded-xl card">
@@ -1324,6 +1364,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 </section>
 
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <p className="section-kicker">Books › Choosing a Career Series</p>
                   <h2 className="text-2xl font-black text-brand">Career Education Books</h2>
                   <p className="mt-3 text-sm leading-7 text-muted">
                     Professional career guides for students, parents, teachers, and mentors. Categorized
@@ -1332,9 +1373,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                   </p>
                   <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {[
-                      { image: "/assets/Choosing career latest cover.jpeg", name: "Choosing a Career: Sciences", price: "₦1,800" },
-                      { image: "/assets/Choosing career latest cover.jpeg", name: "Choosing a Career: Arts", price: "₦1,300" },
-                      { image: "/assets/Choosing career latest cover.jpeg", name: "Choosing a Career: Social Sciences", price: "₦1,300" },
+                      { image: "/assets/choosing a career latest editions.jpeg", name: "Choosing a Career: Sciences", price: "₦1,800" },
+                      { image: "/assets/choosing a career latest editions.jpeg", name: "Choosing a Career: Arts", price: "₦1,300" },
+                      { image: "/assets/choosing a career latest edition backcover.jpeg", name: "Choosing a Career: Social Sciences", price: "₦1,300" },
                     ].map((product) => (
                       <article key={product.name} className="glass-panel rounded-2xl p-4 text-center">
                         <div className="relative mx-auto aspect-[0.75] w-full max-w-[180px] overflow-hidden rounded-xl card">
@@ -1351,6 +1392,7 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                 </section>
 
                 <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <p id="stage-lighting-fixtures" className="section-kicker scroll-mt-28">Electronics › Stage Lighting Fixtures</p>
                   <h2 className="text-2xl font-black text-brand">Stage Lighting Fixtures</h2>
                   <p className="mt-3 text-sm leading-7 text-muted">
                     Professional stage lighting fixtures for events, concerts, and productions. We
@@ -1396,10 +1438,81 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                       <a href="https://wa.me/+2348076465550" target="_blank" rel="noopener noreferrer" className="btn btn-ghost border border-brand text-brand">
                         WhatsApp
                       </a>
-                      <a href="/subscription" className="btn btn-ghost border border-brand text-brand">
+                      <Link href="/subscription" className="btn btn-ghost border border-brand text-brand">
                         Subscription Plans
-                      </a>
+                      </Link>
                     </div>
+                  </div>
+                </section>
+              </div>
+            ) : null}
+            {slug === "distributorship" ? (
+              <div className="mt-10 grid gap-8 text-left">
+                <section className="rounded-2xl bg-surface p-6 sm:p-8">
+                  <p className="section-kicker">Be a Distributor</p>
+                  <h2 className="mt-2 text-2xl font-black text-brand">Partner With the Amacotech Akwa Palm Oil Brand</h2>
+                  <p className="mt-4 text-sm leading-7 text-muted">
+                    <strong className="text-foreground">Amacotech Foods</strong> — a division of
+                    Amacotech Integrated Business and Event Services — appoints certified distributors
+                    to market, sell, and distribute premium, NAFDAC-certified AMACOTECH AKWA PALM OIL
+                    within designated territories across Nigeria and beyond.
+                  </p>
+                  <p className="mt-4 text-sm leading-7 text-muted">
+                    As a distributor you get access to high-quality Akwa Palm Oil at competitive
+                    distributor pricing, marketing and branding support, exclusive distribution rights
+                    within your territory, and volume-based discounts and incentives.
+                  </p>
+                </section>
+
+                <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <h2 className="text-2xl font-black text-brand">Eligibility Requirements</h2>
+                  <ul className="mt-4 grid gap-3 text-sm leading-7 text-muted sm:grid-cols-2">
+                    <li>• Must be a registered business entity or an individual with a verifiable business location.</li>
+                    <li>• Must demonstrate the financial capacity to handle product distribution.</li>
+                    <li>• Must have experience in food product distribution or retail business.</li>
+                    <li>• Must maintain a minimum monthly order of 200 cartons.</li>
+                  </ul>
+                  <h3 className="mt-6 text-lg font-black text-foreground">Required Documents</h3>
+                  <ul className="mt-3 grid gap-3 text-sm leading-7 text-muted sm:grid-cols-2">
+                    <li>• Application for expression of interest — a signed document stating your intent to become a distributor.</li>
+                    <li>• Passport/ID — a valid government-issued identification document.</li>
+                    <li>• Photocopy of certificate of incorporation — required for business entities.</li>
+                    <li>• All documents submitted electronically via the application form or physically at our office.</li>
+                  </ul>
+                </section>
+
+                <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <h2 className="text-2xl font-black text-brand">Distributor Benefits</h2>
+                  <ul className="mt-4 grid gap-3 text-sm leading-7 text-muted sm:grid-cols-2">
+                    <li>• Access to high-quality Amacotech Akwa Palm Oil at competitive distributor pricing.</li>
+                    <li>• Marketing and branding support from Amacotech Foods.</li>
+                    <li>• Exclusive distribution rights within assigned territories.</li>
+                    <li>• Potential for volume-based discounts and incentives.</li>
+                    <li>• Promotional support and new-bottle brand activation.</li>
+                    <li>• Backing of the Amacotech Global Enterprise Network Ltd brand.</li>
+                  </ul>
+                </section>
+
+                <section className="rounded-2xl glass-panel p-6 sm:p-8">
+                  <h2 className="text-2xl font-black text-brand">Obligations &amp; Terms</h2>
+                  <ul className="mt-4 grid gap-3 text-sm leading-7 text-muted sm:grid-cols-2">
+                    <li>• Promote and distribute Amacotech Akwa Palm Oil in a professional manner.</li>
+                    <li>• Comply with all relevant laws governing food distribution in Nigeria.</li>
+                    <li>• Not engage in the sale of counterfeit or adulterated versions of the product.</li>
+                    <li>• Provide periodic sales reports to the Company upon request.</li>
+                    <li>• All payments made in full before delivery, or part payment of not less than 70% if agreed.</li>
+                    <li>• Orders placed in writing are processed within 7–14 business days.</li>
+                  </ul>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a href="https://wa.me/+2348076465550" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                      Enquire via WhatsApp
+                    </a>
+                    <a href="https://amacotechglobal.com/distributorship-terms.php" className="btn btn-primary">
+                      Review Terms and Apply
+                    </a>
+                    <Link href="/contact" className="btn btn-ghost border border-brand text-brand">
+                      Contact Us
+                    </Link>
                   </div>
                 </section>
               </div>
@@ -1485,9 +1598,9 @@ export function StandardPage({ slug }: { slug: SitePageSlug }) {
                         New reports and publications will be published here as they are approved for release.
                       </p>
                     </div>
-                    <a href="/contact" className="btn btn-primary">
+                    <Link href="/contact" className="btn btn-primary">
                       Contact Us
-                    </a>
+                    </Link>
                   </div>
                 </section>
               </div>

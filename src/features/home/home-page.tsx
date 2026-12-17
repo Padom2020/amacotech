@@ -1,36 +1,42 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { Container } from "@/components/ui/container";
 import { galleryItems } from "@/config/gallery-items";
+import { shareholders } from "@/config/people";
+import { sharedVideos } from "@/config/videos";
 
 const heroSlides = [
-  { title: "FOOD PROCESSING", image: "/assets/AIBES FOOD PROCESSING 4.png", link: "/food-production-processing" },
+  { title: "FOOD PROCESSING", image: "/assets/food.png", link: "/food-production-processing" },
+  { title: "MAINT. & REPAIRS", image: "/assets/repair_and_maintenance.jpeg", link: "/stage-lighting-events" },
   { title: "ICT & MULTIMEDIA", image: "/assets/ict_mult.jpeg", link: "/ict-multimedia" },
-  { title: "CAREER EDUCATION", image: "/assets/career_education.jpg", link: "/career-education" },
+  { title: "CAREER EDUCATION", image: "/assets/Career Advocacy outreach (2).jpeg", link: "/career-education" },
   { title: "TRAINING", image: "/assets/training.jpg", link: "/trainings" },
   { title: "PUBLICATIONS", image: "/assets/publication.jpg", link: "/publications" },
   { title: "LIGHTING & EVENTS", image: "/assets/light_and_event.jpeg", link: "/stage-lighting-events" },
 ];
 
 const domains = [
-  { title: "Food Production & Processing", description: "Fresh farm produce, palm oil, honey, and packaging.", image: "/assets/AIBES FOOD PROCESSING 4.png", link: "/food-production-processing" },
+  { title: "Food Production & Processing", description: "Fresh farm produce, palm oil, honey, and packaging.", image: "/assets/food.png", link: "/food-production-processing" },
   { title: "ICT & Multimedia", description: "Stage media, production technology, and digital systems.", image: "/assets/ict_mult.jpeg", link: "/ict-multimedia" },
-  { title: "Career Education", description: "Practical learning, talks, and human capacity training.", image: "/assets/career_education.jpg", link: "/career-education" },
+  { title: "Career Education", description: "Practical learning, talks, and human capacity training.", image: "/assets/Career Advocacy outreach (2).jpeg", link: "/career-education" },
   { title: "Trainings", description: "Hands-on programs for young people and professionals.", image: "/assets/training.jpg", link: "/trainings" },
   { title: "Research & Publication", description: "Knowledge products, books, reports, and field research.", image: "/assets/publication.jpg", link: "#publications" },
   { title: "Stage Lighting & Event", description: "Lighting fixtures, rentals, repairs, and event execution.", image: "/assets/light_and_event.jpeg", link: "/stage-lighting-events" },
 ];
 
 const products = [
-  { name: "CHOOSING A CAREER: SCIENCES", price: "₦1,800.00", image: "/assets/Choosing career latest cover.jpeg" },
-  { name: "CHOOSING A CAREER: ARTS", price: "₦1,300.00", image: "/assets/Choosing career latest cover.jpeg" },
-  { name: "5 Litres Akwa Palm Oil", price: "₦6,700.00", image: "/assets/AmacotechPalmOil2.jpg" },
-  { name: "3.5 Litres Akwa Palm Oil", price: "₦4,900.00", image: "/assets/AmacotechPalmOil1.jpg" },
-  { name: "2 Litres Akwa Palm Oil", price: "₦3,000.00", image: "/assets/AmacotechPalmOil3.jpg" },
-  { name: "Amacotech Natural Honey", price: "₦1,850.00", image: "/assets/AmacotechHoney1.jpg" },
+  { name: "CHOOSING A CAREER: SCIENCES", price: "₦1,800.00", image: "/assets/choosing a career latest editions.jpeg" },
+  { name: "CHOOSING A CAREER: ARTS", price: "₦1,300.00", image: "/assets/choosing a career latest editions.jpeg" },
+  { name: "5 Litres Akwa Palm Oil", price: "₦13,000.00", image: "/assets/amacotech oil bottle  5 litres.jpeg" },
+  { name: "3.5 Litres Akwa Palm Oil", price: "₦11,500.00", image: "/assets/Amacotech oil bottle 3.5ltr.jpeg" },
+  { name: "2 Litres Akwa Palm Oil", price: "₦6,000.00", image: "/assets/Amacotech bottle oil 2ltr.jpeg" },
+  { name: "1 Litre Akwa Palm Oil", price: "₦3,500.00", image: "/assets/amacotech oil bottles 1ltre.jpeg" },
+  { name: "750ml Akwa Palm Oil", price: "₦2,600.00", image: "/assets/Amacotech new oil bottles 750ml.jpeg" },
+  { name: "Amacotech Natural Honey", price: "₦1,850.00", image: "/assets/Amacotech new honey bottles.jpeg" },
   { name: "Vp L200 Outdoor LED Wall Washer", price: "₦0.00", image: "/assets/light_and_event.jpeg" },
   { name: "280W Beam & Spot Gobo MH", price: "₦0.00", image: "/assets/light_and_event.jpeg" },
   { name: "LED Wash 36 Eyes Zoom", price: "₦0.00", image: "/assets/light_and_event.jpeg" },
@@ -38,37 +44,15 @@ const products = [
 ];
 
 const shopCategories = [
-  { name: "Food", detail: "Edible oil, natural honey, and food products" },
-  { name: "Electronics", detail: "Stage lighting fixtures and accessories" },
-  { name: "Moving Heads", detail: "Stage-lighting subcategory — 280W beam & spot gobo, 17r beam spot wash 3in1, Beam 230" },
-  { name: "Non-moving Heads", detail: "Stage-lighting subcategory — LED wall washers and wash fixtures" },
+  { name: "Food", detail: "Edible oil — Amacotech Akwa Palm Oil — and natural honey" },
+  { name: "Electronics", detail: "Stage lighting fixtures and spares" },
+  { name: "Books", detail: "Career education and leadership books" },
 ];
 
 const projects = [
-  { title: "Transform Events With Colourful Portal Floor", description: "Outdoor event ambience and crowd-flow setup.", image: "/assets/events.jpg" },
-  { title: "Read Electronic Schematic Diagrams", description: "Practical electronics training and repair literacy.", image: "/assets/repair.jpg" },
+  { title: "Transform Events With Colourful Portal Floor", description: "Outdoor event ambience and crowd-flow setup.", image: "/assets/stage and lightnig.jpeg" },
+  { title: "Read Electronic Schematic Diagrams", description: "Practical electronics training and repair literacy.", image: "/assets/Amacotech lighting component.jpeg" },
   { title: "Design, Programme & Repair Lighting Fixtures", description: "Stage lighting diagnostics, repair, and deployment.", image: "/assets/ict_mult.jpeg" },
-];
-
-const team = [
-  {
-    name: "Anthony Akpan",
-    role: "Managing Partner / Stage Lighting Technician",
-    image: "/assets/AIBES MD.jpg",
-    imagePosition: "center 32%",
-  },
-  {
-    name: "Amacotech Team",
-    role: "Brand ambassadors",
-    image: "/assets/AIBES TEAM 1.jpg",
-    imagePosition: "center",
-  },
-  {
-    name: "Amacotech Family",
-    role: "Trainees and supporters",
-    image: "/assets/AIBES GROUP 1.jpg",
-    imagePosition: "center",
-  },
 ];
 
 const testimonials = [
@@ -121,32 +105,6 @@ function SectionHeading({
       </h2>
       <div className={center ? "mx-auto mt-3 h-1 w-16 rounded-full bg-accent" : "mt-3 h-1 w-16 rounded-full bg-accent"} />
     </div>
-  );
-}
-
-function HeroMast() {
-  return (
-    <section className="hero-mast">
-      <Container className="relative">
-        <div className="hero-content">
-          <p className="section-kicker">Amacotech Integrated Business and Event Services</p>
-          <h1 className="mt-4 font-black gradient-text">Next Level Digital Agency</h1>
-          <p className="mt-6 text-lg text-muted max-w-xl">
-            We help businesses bring products to life through design, multimedia, and practical services.
-          </p>
-          <a href="/about" className="mt-8 hero-cta inline-block">
-            Get Started
-          </a>
-        </div>
-
-        <div className="hero-card">
-          <div className="hero-badge">Set your thoughts to explore new world</div>
-          <div className="hero-figure">
-            <Image src={heroSlides[0].image} alt={heroSlides[0].title} fill className="object-cover" />
-          </div>
-        </div>
-      </Container>
-    </section>
   );
 }
 
@@ -222,7 +180,7 @@ export function HomePage() {
             <div className="relative overflow-hidden rounded-3xl">
               <Image
                 src="/assets/AIBES MD.jpg"
-                alt="Anthony Akpan - Managing Partner"
+                alt="Anthony Akpan - CEO / Managing Director"
                 width={600}
                 height={700}
                 className="h-auto w-full object-cover"
@@ -258,11 +216,11 @@ export function HomePage() {
               production, technical support for multimedia systems, or guidance in career development,
               we are here to provide unmatched value and satisfaction.
             </p>
-            <p className="mt-6 text-sm font-semibold text-brand">Managing Partner</p>
-            <p className="text-sm font-bold">Anthony A. Akpan</p>
-            <a href="/about" className="mt-6 inline-flex text-sm font-bold text-brand underline underline-offset-4">
+            <p className="mt-6 text-sm font-semibold text-brand">CEO / Managing Director</p>
+            <p className="text-sm font-bold">Anthony Akpan</p>
+            <Link href="/about" className="mt-6 inline-flex text-sm font-bold text-brand underline underline-offset-4">
               Meet our stakeholders
-            </a>
+            </Link>
           </div>
         </Container>
 
@@ -288,21 +246,19 @@ export function HomePage() {
       <section id="career" className="bg-surface py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div className="relative aspect-[1.3] overflow-hidden rounded-2xl shadow-xl">
-            <Image src="/assets/OPICC1.jpg" alt="Career education advocacy session" fill sizes="(min-width: 1024px) 40vw, 100vw" loading="lazy" className="object-cover" />
+            <Image src="/assets/Career Advocacy outreach.jpeg" alt="Career education advocacy session" fill sizes="(min-width: 1024px) 40vw, 100vw" loading="lazy" className="object-cover" />
           </div>
           <div id="career-ed">
             <SectionHeading eyebrow="Career Education" title="Building fulfilled career owners" center={false} />
             <p className="mt-5 text-sm leading-7 text-muted">
-              We empower individuals to bridge the gap between academic success and life success,
-              becoming informed, impactful, and fulfilled career owners capable of creating stronger
-              societies and building a better humanity.
+              Our main focus here is to empower individuals to bridge the gap between academic success
+              and life success, thereby becoming informed, impactful, and fulfilled career owners,
+              capable of creating stronger societies that can build a better humanity through
+              structured career education advocacy, mentorship, and empowerment.
             </p>
-            <p className="mt-4 text-sm leading-7 text-muted">
-              Our work centres on structured career education advocacy, mentorship, and empowerment.
-            </p>
-            <a href="/weandhumanity" className="mt-7 inline-flex btn btn-primary">
+            <Link href="/weandhumanity" className="mt-7 inline-flex btn btn-primary">
               Explore WEandHUMANITY
-            </a>
+            </Link>
           </div>
         </Container>
       </section>
@@ -355,7 +311,7 @@ export function HomePage() {
               consumers confidence in its safety and quality standards.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
-              <a href="#subscription" className="btn btn-primary">Become A Subscriber</a>
+              <Link href="/subscription" className="btn btn-primary">Become A Subscriber</Link>
             </div>
           </div>
           <div className="relative">
@@ -369,7 +325,7 @@ export function HomePage() {
                 className="h-auto w-full object-cover"
               />
             </div>
-            <a href="#contact" className="btn btn-primary relative z-10 mt-4">Become Our Distributor Partner</a>
+            <Link href="/distributorship" className="btn btn-primary relative z-10 mt-4">Become Our Distributor Partner</Link>
           </div>
         </Container>
       </section>
@@ -377,7 +333,7 @@ export function HomePage() {
       <section id="shop" className="bg-surface py-20">
         <Container>
           <SectionHeading eyebrow="Check Out Some of Our Products" title="Our Shop" />
-          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {shopCategories.map((category) => (
               <div key={category.name} className="glass-panel rounded-xl p-4">
                 <h3 className="font-bold text-brand">{category.name}</h3>
@@ -393,17 +349,17 @@ export function HomePage() {
                 </div>
                 <h3 className="mt-4 text-sm font-bold leading-tight">{product.name}</h3>
                 <p className="mt-2 text-lg font-black text-accent">{product.price}</p>
-                <a
+                <Link
                   href="/shop"
                   className="mt-2 inline-block text-xs text-brand font-semibold"
                 >
                   Click to order
-                </a>
+                </Link>
               </article>
             ))}
           </div>
           <div className="mt-10 text-center">
-            <a href="/shop" className="btn btn-primary">Discover more products</a>
+            <Link href="/shop" className="btn btn-primary">Discover more products</Link>
           </div>
         </Container>
       </section>
@@ -453,7 +409,7 @@ export function HomePage() {
               <div className="grid sm:grid-cols-[0.7fr_1.3fr]">
                 <div className="relative min-h-72 bg-brand-soft">
                   <Image
-                    src="/assets/choosing a career book.jpeg"
+                    src="/assets/choosing a career latest editions.jpeg"
                     alt="Choosing a Career: A Professional Guide"
                     fill
                     sizes="(min-width: 640px) 35vw, 100vw"
@@ -602,10 +558,10 @@ export function HomePage() {
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { image: "/assets/events.jpg", alt: "Ongoing event setup project" },
+              { image: "/assets/stage and lightnig.jpeg", alt: "Ongoing event setup project" },
               { image: "/assets/light_and_event.jpeg", alt: "Ongoing lighting installation" },
               { image: "/assets/training.jpg", alt: "Ongoing training program" },
-              { image: "/assets/career_education.jpg", alt: "Ongoing career education initiative" },
+              { image: "/assets/Career Advocacy outreach (2).jpeg", alt: "Ongoing career education initiative" },
             ].map((project) => (
               <div key={project.alt} className="relative aspect-[1.45] overflow-hidden rounded-xl">
                 <Image
@@ -665,11 +621,7 @@ export function HomePage() {
             TRAIN AND RESTORE STAGE LIGHTING FIXTURES TO 100% WORKING CONDITION
           </p>
           <div className="mt-12 grid gap-7 md:grid-cols-3">
-            {[
-              { url: "https://www.youtube.com/embed/xnPy_tTj5qo", title: "Amacotech Lighting Clinic" },
-              { url: "https://www.youtube.com/embed/1z43ClUjlvk", title: "Amacotech Publicity" },
-              { url: "https://www.youtube.com/embed/tublLgelGbY", title: "Amacotech Brand Video" },
-            ].map((video) => (
+            {sharedVideos.map((video) => (
               <article key={video.url} className="overflow-hidden rounded-2xl glass-panel shadow-lg">
                 <div className="relative aspect-video">
                   <iframe
@@ -689,23 +641,23 @@ export function HomePage() {
       <section id="stakeholders" className="bg-surface py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
           <div>
-            <SectionHeading title="Our Leadership & Stakeholders" center={false} />
+            <SectionHeading title="Our Shareholders" center={false} />
             <p className="mt-5 text-sm leading-7 text-muted">
-              AIBES&apos; team constitutes experts in different fields who are guided by the
-              principle of excellence
+              Amacotech Global Enterprise Network Ltd
             </p>
+            <Link href="/partners" className="btn btn-primary mt-5">Meet our general partners</Link>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
-            {team.map((member) => (
+            {shareholders.map((member) => (
               <article key={member.name} className="glass-panel rounded-2xl p-3 shadow-lg">
-                <div className="relative aspect-[1.45] overflow-hidden rounded-xl">
+                <div className="relative aspect-square overflow-hidden rounded-xl">
                   <Image
-                    src={member.image}
+                    src={member.image ?? "/assets/logo.png"}
                     alt={member.name}
                     fill
                     sizes="(min-width: 768px) 33vw, 90vw"
                     className="object-cover"
-                    style={{ objectPosition: member.imagePosition }}
+                    style={{ objectPosition: "center 25%" }}
                   />
                 </div>
                 <h3 className="mt-4 font-bold">{member.name}</h3>
@@ -743,9 +695,9 @@ export function HomePage() {
               programmes that are in line with local and international demands based on the dynamic
               nature and supercomplexity of the labour market.
             </p>
-            <a className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-bold text-white" href="/gallery">
+            <Link className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-bold text-white" href="/gallery">
               Explore Our Gallery
-            </a>
+            </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             {galleryItems.slice(0, 4).map((item) => (

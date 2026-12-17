@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { siteConfig } from "@/config/site";
+import { latestUpdates } from "@/config/videos";
 import { Container } from "@/components/ui/container";
 
 export function SiteFooter() {
@@ -51,9 +52,19 @@ export function SiteFooter() {
         </div>
         <div>
           <h3 className="text-base font-black text-foreground">Latest Updates</h3>
-          <p className="mt-5 text-sm leading-6 text-white/60">
-            News and updates will be added here as they are published.
-          </p>
+          <ul className="mt-5 grid gap-4 text-sm">
+            {latestUpdates.map((update) => (
+              <li key={update.title} className="border-b border-white/5 pb-3 last:border-0">
+                <a href="/news" className="font-semibold leading-6 text-white/75 transition-colors hover:text-brand">
+                  {update.title}
+                </a>
+                <span className="mt-1 block text-xs text-white/40">{update.date}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/news" className="mt-3 inline-flex text-xs font-bold text-brand underline underline-offset-4">
+            View all news
+          </a>
         </div>
         <div>
           <h3 className="text-base font-black text-foreground">Our Key Domains</h3>

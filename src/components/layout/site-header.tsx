@@ -30,7 +30,7 @@ export function SiteHeader() {
         Skip to content
       </a>
 
-      <Container className="flex min-h-[72px] items-center justify-between gap-6 py-3">
+      <Container className="flex min-h-[72px] max-w-7xl items-center justify-between gap-4 py-3">
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
@@ -51,13 +51,13 @@ export function SiteHeader() {
         {/* Desktop nav */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 xl:flex xl:gap-1"
         >
           {siteConfig.navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-xs font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+              className="inline-flex h-9 items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
             >
               {item.label}
             </a>
@@ -70,7 +70,7 @@ export function SiteHeader() {
             onMouseLeave={handleServicesLeave}
           >
             <button
-              className="flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+              className="inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-3 text-xs font-semibold text-muted transition-colors hover:bg-white/5 hover:text-foreground"
               onClick={() => setServicesOpen((o) => !o)}
               aria-expanded={servicesOpen}
             >
@@ -106,14 +106,14 @@ export function SiteHeader() {
         {/* Right side: Shop CTA + Mobile toggle */}
         <div className="flex items-center gap-3">
           <a
-            className="rounded-full px-6 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(24,166,58,0.4)]"
+            className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(24,166,58,0.4)]"
             href="/shop"
             style={{ background: 'linear-gradient(90deg, var(--brand), var(--brand-strong))' }}
           >
             Our Shop
           </a>
           <button
-            className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-surface lg:hidden"
+            className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-surface xl:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation"
           >
@@ -132,7 +132,7 @@ export function SiteHeader() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-white/5 bg-[#0a0a12]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+        <div className="border-t border-white/5 bg-[#0a0a12]/95 px-4 py-4 backdrop-blur-xl xl:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {siteConfig.navItems.map((item) => (
               <a
